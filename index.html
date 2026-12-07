@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -7,7 +8,10 @@
 
     <title>AquaSplit 2.0</title>
 
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="estilos.css?v=2">
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script src="juego.js?v=2"></script>
 </head>
 
 <body>
@@ -54,7 +58,7 @@
 
                     <div class="aqua-decorativa">💧</div>
 
-                    <button id="btnJugar">
+                    <button id="btnJugar" type="button">
                         COMENZAR AVENTURA
                     </button>
 
@@ -73,7 +77,7 @@
 
                     <div class="aqua-decorativa">💧</div>
 
-                    <button id="btnReiniciar">
+                    <button id="btnReiniciar" type="button">
                         VOLVER A JUGAR
                     </button>
 
@@ -94,7 +98,7 @@
 
                     <div class="aqua-decorativa">💧</div>
 
-                    <button id="btnReintentar">
+                    <button id="btnReintentar" type="button">
                         VOLVER A INTENTAR
                     </button>
 
@@ -102,14 +106,16 @@
 
             </div>
 
+            <!-- JUEGO PHASER -->
             <div id="juegoPhaser"></div>
 
-<!-- CONTROLES PARA CELULAR -->
-<div class="controles-moviles">
-    <button id="btnIzquierda" type="button">◀</button>
-    <button id="btnSaltar" type="button">⬆</button>
-    <button id="btnDerecha" type="button">▶</button>
-</div>
+            <!-- CONTROLES PARA CELULAR -->
+            <div class="controles-moviles">
+                <button id="btnIzquierda" type="button">◀</button>
+                <button id="btnSaltar" type="button">⬆</button>
+                <button id="btnDerecha" type="button">▶</button>
+            </div>
+
         </section>
 
     </main>
@@ -125,9 +131,6 @@
 
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
-
-    <script src="juego.js"></script>
-
 </body>
 </html>
+
