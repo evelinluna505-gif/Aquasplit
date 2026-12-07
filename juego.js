@@ -443,7 +443,11 @@ function reproducirMusica() {
         volume: 0.35
     });
 
+    if (escena.cache.audio.exists(canciones[nivel])) {
     musicaFondo.play();
+} else {
+    console.log("No se pudo cargar la canción:", canciones[nivel]);
+}
 }
 
 /* ==========================================
