@@ -144,33 +144,33 @@ const juego = new Phaser.Game(config);
 
 function preload() {
 
-    this.load.image("aqua", "imagenes/aqua.png");
-    this.load.image("medusa", "imagenes/medusa.png");
-    this.load.image("foca", "imagenes/foca.png");
+    this.load.image("aqua", "imagen/aqua.png");
+    this.load.image("medusa", "imagen/medusa.png");
+    this.load.image("foca", "imagen/foca.png");
 
     // NUEVOS DISEÑOS
-    this.load.image("gota", "imagenes/gota.png");
-    this.load.image("estrella", "imagenes/estrella.png");
-    this.load.image("moneda", "imagenes/moneda.png");
+    this.load.image("gota", "imagen/gota.png");
+    this.load.image("estrella", "imagen/estrella.png");
+    this.load.image("moneda", "imagen/moneda.png");
 
     // DECORACIÓN Y OBSTÁCULOS
-    this.load.image("flor", "imagenes/flor.png");
-    this.load.image("nube", "imagenes/nube.png");
+    this.load.image("flor", "imagen/flor.png");
+    this.load.image("nube", "imagen/nube.png");
 
     // FONDOS
-    this.load.image("fondo1", "imagenes/fondo1.jpg");
-    this.load.image("fondo2", "imagenes/fondo2.jpg");
-    this.load.image("fondo3", "imagenes/fondo3.jpg");
+    this.load.image("fondo1", "imagen/fondo1.jpg");
+    this.load.image("fondo2", "imagen/fondo2.jpg");
+    this.load.image("fondo3", "imagen/fondo3.jpg");
 
     // PLATAFORMAS
-    this.load.image("plataforma1", "imagenes/plataforma1.png");
-    this.load.image("plataforma2", "imagenes/plataforma2.png");
-    this.load.image("plataforma3", "imagenes/plataforma3.png");
+    this.load.image("plataforma1", "imagen/plataforma1.png");
+    this.load.image("plataforma2", "imagen/plataforma2.png");
+    this.load.image("plataforma3", "imagen/plataforma3.png");
 
     // PORTALES
-    this.load.image("portal1", "imagenes/portal1.png");
-    this.load.image("portal2", "imagenes/portal2.png");
-    this.load.image("portal3", "imagenes/portal3.png");
+    this.load.image("portal1", "imagen/portal1.png");
+    this.load.image("portal2", "imagen/portal2.png");
+    this.load.image("portal3", "imagen/portal3.png");
 
        // SONIDOS
 this.load.audio("victoria", "sonidos/victoria.mp3");
