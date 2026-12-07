@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AquaSplit 2.0</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h1>AquaSplit</h1>
+        <p>Una aventura entre mundos mágicos</p>
+    </header>
+
+    <main>
+
+        <section id="juego" class="mundo1">
+
+            <div class="decoracion" aria-hidden="true"></div>
+
+            <!-- BARRA SUPERIOR -->
+            <div class="barra-superior">
+
+                <span id="nombreMundo">
+                    EL BOSQUE PERDIDO
+                </span>
+
+                <div class="estadisticas">
+                    <span id="vidas">❤️ 3</span>
+                    <span id="puntos">⭐ 0</span>
+                    <span id="contador">💧 0/4</span>
+                </div>
+
+            </div>
+
+            <!-- MENSAJES -->
+            <div id="mensaje" class="mensaje"></div>
+
+            <!-- PANTALLA DE INICIO -->
+            <div id="pantallaInicio" class="pantalla">
+
+                <div class="tarjeta">
+
+                    <h2>¡Bienvenida a AquaSplit!</h2>
+
+                    <p>
+                        Ayuda a Aqua a recuperar las gotas mágicas.
+                    </p>
+
+                    <div class="aqua-decorativa">💧</div>
+
+                    <button id="btnJugar">
+                        COMENZAR AVENTURA
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PANTALLA DE VICTORIA -->
+            <div id="pantallaVictoria" class="pantalla oculto">
+
+                <div class="tarjeta">
+
+                    <h2>¡FELICIDADES!</h2>
+
+                    <p>¡Aqua completó su aventura!</p>
+
+                    <div class="aqua-decorativa">💧</div>
+
+                    <button id="btnReiniciar">
+                        VOLVER A JUGAR
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- PANTALLA DE DERROTA -->
+            <div id="pantallaGameOver" class="pantalla oculto">
+
+                <div class="tarjeta">
+
+                    <h2>¡OH NO!</h2>
+
+                    <p>
+                        Aqua necesita intentarlo de nuevo.
+                    </p>
+
+                    <div class="aqua-decorativa">💧</div>
+
+                    <button id="btnReintentar">
+                        VOLVER A INTENTAR
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="juegoPhaser"></div>
+
+<!-- CONTROLES PARA CELULAR -->
+<div class="controles-moviles">
+    <button id="btnIzquierda" type="button">◀</button>
+    <button id="btnSaltar" type="button">⬆</button>
+    <button id="btnDerecha" type="button">▶</button>
+</div>
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>← → Mover | ESPACIO Saltar</p>
+
+        <p>
+            Recolecta las cuatro gotas mágicas
+            para desbloquear la salida.
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+
+    <script src="juego.js"></script>
+
+</body>
+</html>

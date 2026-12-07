@@ -1,0 +1,363 @@
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 22px 14px;
+    font-family: Arial, sans-serif;
+    color: #245365;
+    background: linear-gradient(135deg, #e9fcff, #c9f2fa, #e5faff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.encabezado h1 {
+    color: #258eae;
+    font-size: clamp(27px, 5vw, 42px);
+    letter-spacing: 1px;
+}
+
+.encabezado p {
+    margin-top: 5px;
+    color: #5b8794;
+    font-size: 14px;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* CONTENEDOR DEL VIDEOJUEGO */
+#juego {
+    width: min(900px, 100%);
+    aspect-ratio: 900 / 550;
+    min-height: 320px;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px #367f9630;
+    isolation: isolate;
+    transition: background 0.4s ease;
+}
+
+#juego.mundo1 {
+    background: linear-gradient(180deg, #b8edce 0%, #dff8d9 55%, #8fcf91 100%);
+}
+
+#juego.mundo2 {
+    background: linear-gradient(180deg, #8bd9ed 0%, #b4e9f1 48%, #527fae 100%);
+}
+
+#juego.mundo3 {
+    background: linear-gradient(180deg, #d9c8ff 0%, #f0e4ff 55%, #b6e6d2 100%);
+}
+
+.decoracion {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    background-image:
+        radial-gradient(circle at 12% 25%, #ffffff 0 5px, transparent 6px),
+        radial-gradient(circle at 83% 18%, #ffffff 0 7px, transparent 8px),
+        radial-gradient(circle at 66% 70%, #ffffff 0 4px, transparent 5px),
+        radial-gradient(circle at 30% 65%, #ffffff 0 6px, transparent 7px);
+    background-size: 190px 170px;
+}
+
+/* BARRA DE INFORMACIÓN */
+.barra-superior {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #245365;
+    font-size: clamp(10px, 1.8vw, 15px);
+    font-weight: bold;
+    pointer-events: none;
+}
+
+#nombreMundo {
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: #ffffffd9;
+    box-shadow: 0 3px 10px #24536518;
+}
+
+.estadisticas {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.estadisticas span {
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #ffffffdf;
+    box-shadow: 0 3px 8px #397e9920;
+}
+
+/* MENSAJES DEL JUEGO */
+.mensaje {
+    position: absolute;
+    z-index: 6;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 85%;
+    padding: 9px 16px;
+    border-radius: 14px;
+    background: #ffffffed;
+    color: #28758c;
+    font-weight: bold;
+    font-size: clamp(11px, 1.8vw, 15px);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.mensaje.visible {
+    opacity: 1;
+}
+
+/* PHASER */
+#juegoPhaser {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#juegoPhaser canvas {
+    pointer-events: none;
+}
+
+#juegoPhaser canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* PANTALLAS DE INICIO, VICTORIA Y DERROTA */
+.pantalla {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background: #dffaff85;
+    backdrop-filter: blur(4px);
+    pointer-events: auto;
+}
+
+.tarjeta {
+    position: relative;
+    z-index: 21;
+    pointer-events: auto;
+}
+
+.tarjeta button {
+    position: relative;
+    z-index: 22;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.tarjeta {
+    width: min(430px, 94%);
+    padding: clamp(18px, 4vw, 30px);
+    border: 3px solid #ffffff;
+    border-radius: 24px;
+    background: #ffffffed;
+    box-shadow: 0 12px 35px #317b9230;
+    text-align: center;
+}
+
+.tarjeta h2 {
+    margin: 8px 0 12px;
+    color: #258eae;
+    font-size: clamp(19px, 3vw, 27px);
+}
+
+.tarjeta p {
+    margin: 8px 0;
+    color: #557987;
+    line-height: 1.45;
+    font-size: clamp(12px, 1.8vw, 15px);
+}
+
+.aqua-decorativa {
+    font-size: clamp(35px, 6vw, 54px);
+    animation: flotar 2s ease-in-out infinite;
+}
+
+.instruccion-corta {
+    margin-top: 14px !important;
+    font-size: 12px !important;
+}
+
+
+
+button {
+    margin-top: 17px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #40c4df, #48b99d);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 5px 14px #39a9b744;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+footer {
+    margin-top: 16px;
+    text-align: center;
+    color: #56818e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 600px) {
+    body {
+        padding: 12px 7px;
+        justify-content: center;
+    }
+
+    .encabezado {
+        margin-bottom: 10px;
+    }
+
+    #juego {
+        border-width: 3px;
+        border-radius: 15px;
+        min-height: 280px;
+    }
+
+    .barra-superior {
+        top: 7px;
+        left: 7px;
+        right: 7px;
+        gap: 5px;
+    }
+
+    #nombreMundo {
+        padding: 6px 7px;
+        font-size: 9px;
+    }
+
+    .estadisticas {
+        gap: 4px;
+    }
+
+    .estadisticas span {
+        padding: 5px 6px;
+        font-size: 10px;
+    }
+
+    .mensaje {
+        top: 48px;
+        padding: 7px 10px;
+    }
+
+    .tarjeta {
+        padding: 15px;
+        border-radius: 17px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+
+    footer {
+        margin-top: 10px;
+        font-size: 10px;
+    }
+}
+/* CONTROLES PARA CELULAR */
+.controles-moviles {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 15px;
+}
+
+.controles-moviles button {
+    width: 65px;
+    height: 65px;
+    border: none;
+    border-radius: 18px;
+    background: #55b9d5;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    touch-action: none;
+    user-select: none;
+}
+
+.controles-moviles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 15px;
+    position: relative;
+    z-index: 100;
+}   
