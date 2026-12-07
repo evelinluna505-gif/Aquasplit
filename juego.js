@@ -1,4 +1,5 @@
 
+
 /* ==========================================
    AQUASPLIT 2.0
    ========================================== */
@@ -410,6 +411,7 @@ function crearTexturas() {
 
     grafico.destroy();
 }
+
 function reproducirEfecto(nombre, volumen = 0.7) {
 
     if (!escena || !escena.sound) return;
@@ -419,21 +421,36 @@ function reproducirEfecto(nombre, volumen = 0.7) {
         return;
     }
 
-    escena.sound.play(nombre, {
-        volume: volumen
-    });
+    try {
+        escena.sound.play(nombre, {
+            volume: volumen
+        });
+    } catch (error) {
+        console.warn("No se pudo reproducir:", nombre, error);
+    }
 }
+
+
 function detenerMusica() {
 
     if (musicaFondo) {
-        musicaFondo.stop();
-        musicaFondo.destroy();
+        try {
+            musicaFondo.stop();
+            musicaFondo.destroy();
+        } catch (error) {
+            console.warn("No se pudo detener la música:", error);
+        }
+
         musicaFondo = null;
     }
 }
+
+
 function reproducirMusica() {
 
     detenerMusica();
+
+    if (!escena || !escena.sound) return;
 
     const canciones = {
         1: "musica1",
@@ -441,17 +458,28 @@ function reproducirMusica() {
         3: "musica3"
     };
 
-    musicaFondo = escena.sound.add(canciones[nivel], {
-        loop: true,
-        volume: 0.35
-    });
+    const clave = canciones[nivel];
 
-    if (escena.cache.audio.exists(canciones[nivel])) {
-    musicaFondo.play();
-} else {
-    console.log("No se pudo cargar la canción:", canciones[nivel]);
+    // COMPROBAR ANTES DE CREAR EL SONIDO
+    if (!clave || !escena.cache.audio.exists(clave)) {
+        console.warn("Música no disponible:", clave);
+        return;
+    }
+
+    try {
+        musicaFondo = escena.sound.add(clave, {
+            loop: true,
+            volume: 0.35
+        });
+
+        musicaFondo.play();
+
+    } catch (error) {
+        console.warn("No se pudo iniciar la música:", error);
+        musicaFondo = null;
+    }
 }
-}
+
 
 /* ==========================================
    INICIAR ESCENA
@@ -904,9 +932,10 @@ function recogerColeccionable(personaje, objeto) {
 
     // SONIDO SEGÚN EL NIVEL
     if (nivel === 1) {
-        escena.sound.play("burbuja", { volume: 0.5 });
+  reproducirEfecto("burbuja", 0.5);
     } else if (nivel === 3) {
-        escena.sound.play("moneda", { volume: 0.5 });
+       reproducirEfecto("moneda", 0.5);
+
     }
 
     objeto.destroy();
@@ -1217,7 +1246,7 @@ function update() {
     saltoMovil = false;
     if (saltar && aqua.body.onFloor()) {
     aqua.setVelocityY(-520);
-    escena.sound.play("burbuja", { volume: 0.5 });
+reproducirEfecto("burbuja", 0.5);
 }
 }
 /* ==========================================
