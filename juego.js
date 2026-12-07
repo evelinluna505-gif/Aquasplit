@@ -414,12 +414,15 @@ function reproducirEfecto(nombre, volumen = 0.7) {
 
     if (!escena || !escena.sound) return;
 
+    if (!escena.cache.audio.exists(nombre)) {
+        console.warn("Sonido no disponible:", nombre);
+        return;
+    }
+
     escena.sound.play(nombre, {
         volume: volumen
     });
 }
-
-
 function detenerMusica() {
 
     if (musicaFondo) {
