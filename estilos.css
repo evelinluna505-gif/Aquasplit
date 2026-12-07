@@ -188,6 +188,10 @@ main {
     z-index: 22;
     pointer-events: auto;
     cursor: pointer;
+    button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
 }
 
 .oculto {
