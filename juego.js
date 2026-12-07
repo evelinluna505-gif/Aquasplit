@@ -1,5 +1,4 @@
 
-
 /* ==========================================
    AQUASPLIT 2.0
    ========================================== */
@@ -482,29 +481,6 @@ function reproducirMusica() {
         musicaFondo = null;
     }
 }
-
-    const clave = canciones[nivel];
-
-    // COMPROBAR ANTES DE CREAR EL SONIDO
-    if (!clave || !escena.cache.audio.exists(clave)) {
-        console.warn("Música no disponible:", clave);
-        return;
-    }
-
-    try {
-        musicaFondo = escena.sound.add(clave, {
-            loop: true,
-            volume: 0.35
-        });
-
-        musicaFondo.play();
-
-    } catch (error) {
-        console.warn("No se pudo iniciar la música:", error);
-        musicaFondo = null;
-    }
-
-
 
 /* ==========================================
    INICIAR ESCENA
@@ -1327,6 +1303,12 @@ document
 
 document
     .getElementById("btnReiniciar")
+    .addEventListener("click", () => {
+        comenzarAventura(1);
+    });
+
+document
+    .getElementById("btnReintentar")
     .addEventListener("click", () => {
         comenzarAventura(1);
     });
