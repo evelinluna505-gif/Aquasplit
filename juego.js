@@ -447,16 +447,41 @@ function detenerMusica() {
 
 
 function reproducirMusica() {
-
     detenerMusica();
 
     if (!escena || !escena.sound) return;
 
     const canciones = {
         1: "musica1",
-        2: "musica2",
+        2: null,
         3: "musica3"
     };
+
+    const clave = canciones[nivel];
+
+    if (!clave) {
+        console.log("Música desactivada en el nivel 2");
+        return;
+    }
+
+    if (!escena.cache.audio.exists(clave)) {
+        console.warn("Música no disponible:", clave);
+        return;
+    }
+
+    try {
+        musicaFondo = escena.sound.add(clave, {
+            loop: true,
+            volume: 0.35
+        });
+
+        musicaFondo.play();
+
+    } catch (error) {
+        console.warn("Error al reproducir música:", error);
+        musicaFondo = null;
+    }
+}
 
     const clave = canciones[nivel];
 
@@ -478,7 +503,7 @@ function reproducirMusica() {
         console.warn("No se pudo iniciar la música:", error);
         musicaFondo = null;
     }
-}
+
 
 
 /* ==========================================
@@ -1302,12 +1327,6 @@ document
 
 document
     .getElementById("btnReiniciar")
-    .addEventListener("click", () => {
-        comenzarAventura(1);
-    });
-
-document
-    .getElementById("btnReintentar")
     .addEventListener("click", () => {
         comenzarAventura(1);
     });
